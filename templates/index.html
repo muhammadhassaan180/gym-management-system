@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Home &mdash; {{ gym.name }}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow">Welcome to {{ gym.name }}</p>
+            <h1>Train hard.<br><span>Live strong.</span></h1>
+            <p class="lead">
+                Welcome, {{ member_name }}! Step into a gym built around your goals —
+                expert coaching, quality equipment and a community that keeps you moving.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{{ url_for('membership') }}">View Membership</a>
+                <a class="btn btn-ghost" href="{{ url_for('about') }}">About the Gym</a>
+            </div>
+        </div>
+
+        <aside class="hero-card">
+            <p class="hero-card-label">Today at the gym</p>
+            <h2>Open 24/7</h2>
+            <p>Walk in any time. A certified trainer is always on the floor to help with form, equipment or a quick plan.</p>
+            <ul class="hero-list">
+                <li>Free trial workout</li>
+                <li>No joining fee this month</li>
+                <li>Orientation session included</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Why members stay</p>
+            <h2>Gym highlights</h2>
+            <p>Everything you need for a complete training routine, under one roof.</p>
+        </div>
+
+        <div class="grid grid-4">
+            {% for item in highlights %}
+            <article class="card">
+                <span class="card-icon" aria-hidden="true">{{ item.icon }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section stats-section">
+    <div class="container stats">
+        {% for stat in stats %}
+        <div class="stat">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta">
+        <div>
+            <h2>Ready to start?</h2>
+            <p>Pick a plan that fits your routine — every membership begins with a free orientation session.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('membership') }}">See plans &amp; services</a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}About Us &mdash; {{ gym.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">About us</p>
+        <h1>More than a place to work out</h1>
+        <p class="lead">
+            {{ gym.name }} has been helping people in Karachi build healthier lives since 2016.
+            Here is what drives us, who you will train with, and what you will find inside.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split">
+        <div>
+            <p class="eyebrow">Our mission</p>
+            <h2>Fitness made simple, safe and sustainable</h2>
+            <p>{{ mission }}</p>
+        </div>
+
+        <ul class="check-list">
+            <li>Professional coaching for every fitness level</li>
+            <li>Clean, well-maintained equipment and facilities</li>
+            <li>Respectful, welcoming environment for all members</li>
+            <li>Progress tracked with real measurements, not guesswork</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">The people</p>
+            <h2>Meet the team</h2>
+            <p>Friendly experts who know your name and your goals.</p>
+        </div>
+
+        <div class="grid grid-3">
+            {% for member in team %}
+            <article class="card team-card">
+                <div class="avatar" aria-hidden="true">{{ member.name[0] }}</div>
+                <h3>{{ member.name }}</h3>
+                <p class="role">{{ member.role }}</p>
+                <p>{{ member.specialty }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">What we offer</p>
+            <h2>Our facilities</h2>
+            <p>Spaces designed for strength, cardio, recovery and everything in between.</p>
+        </div>
+
+        <div class="grid grid-3">
+            {% for facility in facilities %}
+            <article class="card">
+                <span class="card-icon" aria-hidden="true">{{ facility.icon }}</span>
+                <h3>{{ facility.name }}</h3>
+                <p>{{ facility.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta">
+        <div>
+            <h2>Come see it for yourself</h2>
+            <p>Visit the front desk for a free tour, or check our membership plans online.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('membership') }}">Explore Membership</a>
+    </div>
+</section>
+
+{% endblock %}

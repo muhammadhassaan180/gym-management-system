@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Membership &mdash; {{ gym.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">Membership</p>
+        <h1>Choose your plan</h1>
+        <p class="lead">
+            Straightforward monthly plans with no hidden charges. Every membership includes
+            a free orientation session and access to all shared facilities.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid grid-3 plans">
+            {% for plan in plans %}
+            <article class="card plan-card {{ 'popular' if plan.popular else '' }}">
+                {% if plan.popular %}
+                <span class="badge">Most popular</span>
+                {% endif %}
+
+                <h2>{{ plan.name }}</h2>
+                <p class="price"><span>Rs.</span> {{ plan.price }}<small>/ month</small></p>
+
+                <ul class="plan-features">
+                    {% for feature in plan.features %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+
+                <a class="btn {{ 'btn-primary' if plan.popular else 'btn-ghost' }}"
+                   href="#included">Choose {{ plan.name }}</a>
+            </article>
+            {% endfor %}
+        </div>
+
+        <p class="plans-note">
+            Prices are in Pakistani Rupees. A one-time registration fee of Rs. 1,000 applies
+            to new memberships.
+        </p>
+    </div>
+</section>
+
+<section class="section" id="included">
+    <div class="container split">
+        <div>
+            <p class="eyebrow">Included services</p>
+            <h2>Every membership includes</h2>
+            <p>
+                Support beyond the gym floor. Our team helps you plan training, eat better
+                and stay consistent with the routine you choose.
+            </p>
+        </div>
+
+        <ul class="check-list">
+            {% for service in services %}
+            <li>{{ service }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta">
+        <div>
+            <h2>Not sure which plan fits?</h2>
+            <p>Talk to us at the front desk or take a free trial workout first — no commitment needed.</p>
+        </div>
+        <a class="btn btn-primary" href="tel:+923001234567">Call the Gym</a>
+    </div>
+</section>
+
+{% endblock %}

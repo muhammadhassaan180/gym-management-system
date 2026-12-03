@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ gym.name }}{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="nav container">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark">IP</span>
+                <span class="brand-name">{{ gym.name }}</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}"
+                   class="{{ 'active' if request.endpoint == 'home' else '' }}">Home</a>
+                <a href="{{ url_for('about') }}"
+                   class="{{ 'active' if request.endpoint == 'about' else '' }}">About Us</a>
+                <a href="{{ url_for('membership') }}"
+                   class="{{ 'active' if request.endpoint == 'membership' else '' }}">Membership</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">{{ gym.name }} &middot; {{ gym.tagline }}</p>
+            <p>{{ gym.address }} &middot; {{ gym.phone }} &middot; {{ gym.email }}</p>
+            <p class="footer-small">&copy; 2026 {{ gym.name }}. AICT (SE-112L) Lab 07 project.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
